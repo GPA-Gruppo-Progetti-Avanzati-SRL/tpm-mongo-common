@@ -1,5 +1,5 @@
-github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-common v0.2.1 h1:L/lshZF1EDd7WnwtzMCR966l3dvVN3DQl3X48+U+rvE=
-github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-common v0.2.1/go.mod h1:hD2gC4ugCIrbh/Jx7OnpnHrUmz7Fpjo0jJvFB/w5uSE=
+github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-common v0.2.4 h1:OcqbuY85i0ayyQ0hPrFbaZAbkhLocE8WsmC022zf7YQ=
+github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-common v0.2.4/go.mod h1:hD2gC4ugCIrbh/Jx7OnpnHrUmz7Fpjo0jJvFB/w5uSE=
 github.com/beorn7/perks v1.0.1 h1:VlbKKnNfV8bJzeqoa4cOKqO6bYr3WgKZxO8Z16+hsOM=
 github.com/beorn7/perks v1.0.1/go.mod h1:G2ZrVWU2WbWT9wwq4/hrbKbnv/1ERSJQ0ibhJ6rlkpw=
 github.com/cespare/xxhash/v2 v2.3.0 h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UFvs=
