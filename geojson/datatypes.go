@@ -81,22 +81,39 @@ func (p GeoPoint) MarshalJSON() ([]byte, error) {
 	return json.Marshal(a)
 }
 
+// Valid WGS84 coordinate bounds.
+const (
+	minLat, maxLat = -90.0, 90.0
+	minLon, maxLon = -180.0, 180.0
+)
+
 // ParseLatLon parses the "lat, lon" decimal-degree text that Google Maps
 // copies to the clipboard (e.g. "41.76970, 12.22700") into a GeoJSON point.
 // NOTE the order flip: Google gives latitude first; GeoJSON stores [lon, lat].
+// Out-of-range values are rejected here, rather than failing later at the
+// MongoDB 2dsphere index with an opaque geo-key error.
 func ParseLatLon(s string) (GeoPoint, error) {
 	parts := strings.Split(s, ",")
 	if len(parts) != 2 {
 		return GeoPoint{}, fmt.Errorf("expected \"lat, lon\", got %q", s)
 	}
+
 	lat, err := strconv.ParseFloat(strings.TrimSpace(parts[0]), 64)
 	if err != nil {
 		return GeoPoint{}, fmt.Errorf("bad latitude: %w", err)
 	}
+	if lat < minLat || lat > maxLat {
+		return GeoPoint{}, fmt.Errorf("latitude %g out of range [%g, %g]", lat, minLat, maxLat)
+	}
+
 	lon, err := strconv.ParseFloat(strings.TrimSpace(parts[1]), 64)
 	if err != nil {
 		return GeoPoint{}, fmt.Errorf("bad longitude: %w", err)
 	}
+	if lon < minLon || lon > maxLon {
+		return GeoPoint{}, fmt.Errorf("longitude %g out of range [%g, %g]", lon, minLon, maxLon)
+	}
+
 	// Swap to GeoJSON order here.
 	return GeoPoint{Type: "Point", Coordinates: []float64{lon, lat}}, nil
 }
